@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daraz Clone – HTML & CSS Only</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#f85606; /* Daraz-like orange */
+      --brand-dark:#d84802;
+      --ink:#111827;
+      --muted:#6b7280;
+      --bg:#f7f7f8;
+      --card:#ffffff;
+      --success:#10b981;
+      --danger:#ef4444;
+      --radius:18px;
+      --shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Top announcement */
+    .announce{background:linear-gradient(90deg,var(--brand),#ff7a1a);color:#fff;padding:8px 16px;text-align:center;font-size:14px}
+
+    /* Header */
+    header{background:#fff;box-shadow:var(--shadow);position:sticky;top:0;z-index:1000}
+    .container{max-width:1200px;margin:0 auto;padding:0 16px}
+    .topbar{display:flex;align-items:center;gap:14px;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:0.3px}
+    .logo .dot{width:28px;height:28px;border-radius:8px;background:var(--brand)}
+    .search{flex:1;display:flex;align-items:center;gap:8px;background:#f3f4f6;border-radius:999px;padding:8px 12px;border:1px solid #e5e7eb}
+    .search input{border:none;outline:none;background:transparent;flex:1;font-size:14px;padding:6px}
+    .search button{background:var(--brand);color:#fff;border:none;padding:10px 16px;border-radius:999px;font-weight:600;cursor:pointer}
+    .search button:hover{background:var(--brand-dark)}
+    .chip{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#f3f4f6;border:1px solid #e5e7eb;font-size:13px}
+    .nav-icons{display:flex;align-items:center;gap:12px;margin-left:4px}
+    .icon-btn{position:relative;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;border:1px solid #e5e7eb;background:#fff;cursor:pointer}
+    .icon-btn:hover{border-color:#d1d5db}
+    .badge{position:absolute;top:-6px;right:-6px;background:var(--brand);color:#fff;border-radius:999px;padding:2px 6px;font-size:11px;font-weight:700;border:2px solid #fff;min-width:20px;text-align:center}
+
+    /* Subnav */
+    .subnav{border-top:1px solid #f1f1f3;border-bottom:1px solid #f1f1f3;background:#fff}
+    .subnav .row{display:flex;gap:18px;overflow:auto;padding:10px 0}
+    .subnav a{font-size:14px;color:#374151;white-space:nowrap;padding:8px 12px;border-radius:999px}
+    .subnav a:hover{background:#f3f4f6}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:260px 1fr;gap:16px;margin:18px 0}
+    .categories{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:8px}
+    .categories h3{font-size:14px;color:#6b7280;margin:8px 10px}
+    .cat-list{list-style:none;margin:0;padding:0}
+    .cat-list li{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;cursor:pointer}
+    .cat-list li:hover{background:#f8fafc}
+    .cat-icon{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#fef3c7,#fde68a);display:grid;place-items:center;font-weight:700}
+
+    .banner{position:relative;background:linear-gradient(120deg,#fff,#fff 40%,#fff3ec 100%);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+    .banner-inner{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;height:100%}
+    .banner-copy{padding:24px 24px 24px 28px}
+    .eyebrow{display:inline-block;background:#fff1e6;color:#b45309;border:1px dashed #f59e0b;padding:6px 10px;border-radius:999px;font-weight:700;font-size:12px;margin-bottom:10px}
+    .banner h1{margin:6px 0 10px;font-size:34px;line-height:1.1}
+    .banner p{color:var(--muted);max-width:540px}
+    .cta{display:flex;gap:10px;margin-top:14px}
+    .cta .btn{padding:12px 16px;border-radius:12px;font-weight:700;border:1px solid transparent;cursor:pointer}
+    .btn.primary{background:var(--brand);color:#fff}
+    .btn.primary:hover{background:var(--brand-dark)}
+    .btn.ghost{background:#fff;border-color:#e5e7eb}
+    .btn.ghost:hover{border-color:#d1d5db}
+
+    .banner-art{padding:16px}
+    .phone{width:100%;aspect-ratio:3/4;border:10px solid #111827;border-bottom-width:18px;border-radius:28px;position:relative;background:linear-gradient(180deg,#dbeafe,#f5f3ff)}
+    .phone::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,0.14) 0 12px,transparent 12px 24px)}
+    .sticker{position:absolute;bottom:16px;left:16px;background:#fff;color:#111;border-radius:14px;padding:10px 12px;font-weight:800;box-shadow:var(--shadow)}
+
+    /* Section head */
+    .section{margin:26px 0}
+    .section .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .head h2{margin:0;font-size:22px}
+    .head a{font-size:14px;color:var(--brand);font-weight:700}
+
+    /* Product grid */
+    .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+    @media (max-width:1100px){.grid{grid-template-columns:repeat(4,1fr)}}
+    @media (max-width:780px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.categories{display:none}}
+
+    .card{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column}
+    .thumb{aspect-ratio:1/1;display:grid;place-items:center;background:linear-gradient(135deg,#f3f4f6,#e5e7eb)}
+    .thumb .img{width:72%;height:72%;border-radius:14px;background:linear-gradient(135deg,#fff,#f3f4f6)}
+    .badge-flag{position:absolute;top:10px;left:10px;background:#111827;color:#fff;font-size:12px;padding:6px 8px;border-radius:999px}
+    .card-body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:8px}
+    .title{font-size:14px;line-height:1.35;height:38px;overflow:hidden}
+    .price{font-size:18px;font-weight:800}
+    .price small{color:#6b7280;font-weight:600;text-decoration:line-through;margin-left:6px}
+    .meta{display:flex;align-items:center;gap:10px;font-size:13px;color:#6b7280}
+    .meta .star{font-weight:800}
+
+    .actions{margin-top:auto;display:flex;gap:8px}
+    .btn-add{flex:1;padding:10px 12px;border-radius:12px;border:1px solid #e5e7eb;background:#fff;font-weight:700;cursor:not-allowed}
+    .btn-add:hover{border-color:#d1d5db}
+    .btn-buy{padding:10px 12px;border-radius:12px;background:var(--brand);color:#fff;border:none;font-weight:800}
+
+    /* Footer */
+    footer{margin-top:34px;background:#fff;border-top:1px solid #eee}
+    .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:18px;padding:24px 0}
+    .foot h4{margin:0 0 10px}
+    .foot p,.foot a{color:#6b7280;font-size:14px}
+    .copyright{border-top:1px solid #f1f1f3;padding:12px 0;color:#6b7280;font-size:14px}
+
+    /* Fancy hover */
+    .card::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:0 0 0 0 rgba(248,86,6,0.25);opacity:0;transition:.25s}
+    .card:hover::after{box-shadow:0 0 0 4px rgba(248,86,6,0.15);opacity:1}
+  </style>
+</head>
+<body>
+  <div class="announce">🔥 Mega Monsoon Sale — Up to 60% Off + Free Delivery in Kathmandu!</div>
+
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <a class="logo" href="#"><span class="dot"></span> daraz<span style="color:var(--brand)">.</span></a>
+        <div class="search">
+          <input type="text" placeholder="Search in Daraz" aria-label="Search" />
+          <button>Search</button>
+        </div>
+        <div class="chip" title="Deliver to">📍 Kathmandu</div>
+        <nav class="nav-icons">
+          <a class="icon-btn" href="#" title="Orders">🧾</a>
+          <a class="icon-btn" href="#" title="Account">👤</a>
+          <a class="icon-btn" href="#" title="Cart">
+            🛒
+            <span class="badge">0</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="subnav">
+      <div class="container row">
+        <a href="#">Flash Sale</a>
+        <a href="#">DarazMall</a>
+        <a href="#">Groceries</a>
+        <a href="#">Fashion</a>
+        <a href="#">Electronics</a>
+        <a href="#">Home & Living</a>
+        <a href="#">Beauty</a>
+        <a href="#">Health</a>
+        <a href="#">Sports</a>
+        <a href="#">Toys</a>
+        <a href="#">More</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <aside class="categories">
+        <h3>Top Categories</h3>
+        <ul class="cat-list">
+          <li><div class="cat-icon">📱</div> Mobiles & Tablets</li>
+          <li><div class="cat-icon">💻</div> Computers & Laptops</li>
+          <li><div class="cat-icon">🎧</div> Audio & Wearables</li>
+          <li><div class="cat-icon">👟</div> Men's Fashion</li>
+          <li><div class="cat-icon">👗</div> Women's Fashion</li>
+          <li><div class="cat-icon">🏠</div> Home & Living</li>
+          <li><div class="cat-icon">🧴</div> Beauty & Health</li>
+          <li><div class="cat-icon">🧸</div> Mother & Baby</li>
+          <li><div class="cat-icon">🥫</div> Groceries</li>
+        </ul>
+      </aside>
+
+      <div class="banner">
+        <div class="banner-inner">
+          <div class="banner-copy">
+            <span class="eyebrow">Limited Time • Free Shipping</span>
+            <h1>Monsoon Deals are <span style="color:var(--brand)">LIVE</span> now</h1>
+            <p>Shop top brands at jaw‑dropping prices. New drops every hour, secure payments, and fast delivery across Nepal.</p>
+            <div class="cta">
+              <a href="#products" class="btn primary">Shop Now</a>
+              <a href="#flash" class="btn ghost">View Flash Sale</a>
+            </div>
+          </div>
+          <div class="banner-art">
+            <div class="phone">
+              <div class="sticker">⚡ -60% OFF</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flash" class="section">
+      <div class="head">
+        <h2>⚡ Flash Sale</h2>
+        <a href="#">See all</a>
+      </div>
+      <div class="grid">
+        <!-- 8 sample cards -->
+        <article class="card">
+          <div class="thumb"><div class="img" aria-hidden="true"></div></div>
+          <span class="badge-flag">-35%</span>
+          <div class="card-body">
+            <div class="title">Bluetooth Earbuds with Noise Cancellation</div>
+            <div class="price">Rs. 1,899 <small>Rs. 2,999</small></div>
+            <div class="meta"><span class="star">★ 4.6</span> • 2k+ sold</div>
+            <div class="actions">
+              <button class="btn-add" title="Enable JS to add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <span class="badge-flag">-22%</span>
+          <div class="card-body">
+            <div class="title">Smartwatch with Heart Rate & SpO₂ Monitor</div>
+            <div class="price">Rs. 3,499 <small>Rs. 4,499</small></div>
+            <div class="meta"><span class="star">★ 4.4</span> • 1.5k sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <span class="badge-flag">-40%</span>
+          <div class="card-body">
+            <div class="title">Men's Running Sneakers – Breathable Mesh</div>
+            <div class="price">Rs. 1,199 <small>Rs. 1,999</small></div>
+            <div class="meta"><span class="star">★ 4.2</span> • 900 sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <span class="badge-flag">-18%</span>
+          <div class="card-body">
+            <div class="title">Non‑stick Cookware Set (5 pcs)</div>
+            <div class="price">Rs. 2,850 <small>Rs. 3,480</small></div>
+            <div class="meta"><span class="star">★ 4.7</span> • 1.1k sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <span class="badge-flag">-50%</span>
+          <div class="card-body">
+            <div class="title">Portable Blender – USB Rechargeable</div>
+            <div class="price">Rs. 999 <small>Rs. 1,999</small></div>
+            <div class="meta"><span class="star">★ 4.3</span> • 3k sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <span class="badge-flag">-12%</span>
+          <div class="card-body">
+            <div class="title">Gaming Keyboard with RGB Backlight</div>
+            <div class="price">Rs. 2,199 <small>Rs. 2,499</small></div>
+            <div class="meta"><span class="star">★ 4.5</span> • 5k sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <span class="badge-flag">-27%</span>
+          <div class="card-body">
+            <div class="title">Ceramic Hair Straightener</div>
+            <div class="price">Rs. 1,450 <small>Rs. 1,999</small></div>
+            <div class="meta"><span class="star">★ 4.1</span> • 600 sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <span class="badge-flag">-33%</span>
+          <div class="card-body">
+            <div class="title">1TB Portable SSD – USB‑C</div>
+            <div class="price">Rs. 8,999 <small>Rs. 13,499</small></div>
+            <div class="meta"><span class="star">★ 4.8</span> • 2.2k sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="head">
+        <h2>🛍️ Recommended for You</h2>
+        <a href="#">See all</a>
+      </div>
+      <div class="grid">
+        <!-- Repeat a few for volume -->
+        <!-- You can duplicate these cards to grow the grid -->
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <div class="card-body">
+            <div class="title">Wireless Mouse – Silent Click</div>
+            <div class="price">Rs. 699 <small>Rs. 999</small></div>
+            <div class="meta"><span class="star">★ 4.5</span> • 1.2k sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <div class="card-body">
+            <div class="title">Stainless Steel Water Bottle 1L</div>
+            <div class="price">Rs. 850 <small>Rs. 1,099</small></div>
+            <div class="meta"><span class="star">★ 4.6</span> • 3k sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <div class="card-body">
+            <div class="title">USB‑C Fast Charger 25W</div>
+            <div class="price">Rs. 999 <small>Rs. 1,399</small></div>
+            <div class="meta"><span class="star">★ 4.7</span> • 5k sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <div class="card-body">
+            <div class="title">Cotton T‑Shirt – Oversized Fit</div>
+            <div class="price">Rs. 599 <small>Rs. 899</small></div>
+            <div class="meta"><span class="star">★ 4.3</span> • 1.8k sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <div class="card-body">
+            <div class="title">LED Desk Lamp – 3 Modes</div>
+            <div class="price">Rs. 1,299 <small>Rs. 1,699</small></div>
+            <div class="meta"><span class="star">★ 4.5</span> • 700 sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="thumb"><div class="img"></div></div>
+          <div class="card-body">
+            <div class="title">Backpack – Water Resistant</div>
+            <div class="price">Rs. 1,899 <small>Rs. 2,399</small></div>
+            <div class="meta"><span class="star">★ 4.6</span> • 2.4k sold</div>
+            <div class="actions">
+              <button class="btn-add">Add to Cart</button>
+              <button class="btn-buy">Buy</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>
+        <h4>Daraz Clone</h4>
+        <p>Built with pure HTML & CSS. This demo replicates the look & feel of an e‑commerce homepage with responsive layout, product cards, and a sticky header.</p>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <a href="#">Help Center</a><br>
+        <a href="#">How to Buy</a><br>
+        <a href="#">Returns & Refunds</a>
+      </div>
+      <div>
+        <h4>Earn with Us</h4>
+        <a href="#">Sell on Daraz</a><br>
+        <a href="#">Affiliate Program</a>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <a href="#">Facebook</a><br>
+        <a href="#">Instagram</a><br>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="container copyright">© 2025 Daraz Clone. For demo purposes.</div>
+  </footer>
+</body>
+</html>
+
+
+</body>
+</html>
